@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://nublixtech.vercel.app/sitemap.xml
