@@ -1,17 +1,30 @@
 {
-  "name": "nublix-tech-website",
-  "version": "2.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Static multi-page website for Nublix Tech",
+  "name": "nublix-tech",
+  "version": "1.0.0",
+  "description": "",
   "scripts": {
-    "build": "node tools/build.mjs",
-    "start": "npx serve ."
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs"
   },
-  "devDependencies": {
-    "esbuild": "^0.28.2",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "gsap": "^3.15.1",
     "lenis": "^1.3.30",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
   }
 }
