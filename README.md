@@ -30,3 +30,6 @@ No payment gateway is included, on purpose. When you add one (for example Razorp
 - Smooth scrolling: Lenis (`src/scripts/motion.js`). Disabled when the visitor prefers reduced motion.
 - Intro curtain: shown once per visit (`src/scripts/preloader.js`, flag set by `public/preload.js`).
 - Showreel scene ("Watch an idea become a product") is an SVG scrubbed by scroll; its markup is `filmScene()` in `src/templates/page.js`.
+
+## Hero rendering
+`src/scripts/hero3d.js` renders the logo as 3D blocks with bloom, a moving light sweep, depth-of-field dust and a shader backdrop. The block layout comes from `src/scripts/logo-mask.js` (a bitmap of the logo). If bloom cannot start on a device, it falls back to a plain render.

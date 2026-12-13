@@ -72,3 +72,53 @@ body::after { content: ''; position: fixed; inset: -50%; z-index: 140; pointer-e
   .marquee .track, body::after { animation: none; }
   .film-svg .code { opacity: 0; }
 }
+
+/* ===== Studio polish ===== */
+/* Hero: canvas is now the full backdrop */
+.hero-canvas { background: var(--bg); }
+.aurora { display: none; }
+.hero-copy { position: relative; z-index: 1; }
+.hero::before { z-index: 0; mix-blend-mode: screen; opacity: .8; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 18vh; z-index: 0; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
+.scroll-cue { z-index: 2; }
+
+/* Buttons: label rolls up on hover */
+.btn { overflow: hidden; }
+.btn > span.r { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
+.btn > span.r > i { display: block; font-style: normal; transition: translate .5s var(--ease); }
+.btn:hover > span.r > i, .btn:focus-visible > span.r > i { translate: 0 -100%; }
+
+/* Cards lit by the pointer */
+.spot { position: relative; }
+.spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 0%), rgb(130 160 255 / .95), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.spot:hover::after { opacity: 1; }
+.spot::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 0%), rgb(80 120 255 / .1), transparent 70%); }
+.spot:hover::before { opacity: 1; }
+.plan-business, .plan-business:hover { background: linear-gradient(135deg, #2f6bff, #6b5bff 50%, #2f6bff); background-size: 220% 220%; animation: shift 9s ease-in-out infinite alternate; }
+@keyframes shift { to { background-position: 100% 100%; } }
+.svc-stage > div { background: radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1px) 0 0 / 26px 26px, radial-gradient(120% 90% at 80% 0%, rgb(47 107 255 / .16), transparent 60%), var(--coal); }
+
+/* Project previews: 3D tilt and cursor label */
+.shot { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease); will-change: transform; }
+.shot a { display: block; width: 100%; height: 100%; }
+.cursor-label { position: fixed; left: 0; top: 0; z-index: 151; width: 88px; height: 88px; margin: -44px; border-radius: 50%; background: #fff; color: #050507; display: grid; place-items: center; font: 650 .9rem var(--body); pointer-events: none; scale: 0; transition: scale .4s var(--ease); }
+.cursor-label.show { scale: 1; }
+.cursor.hide.on { opacity: 0; }
+
+/* Section dots */
+.dots { position: fixed; z-index: 95; right: 22px; top: 50%; translate: 0 -50%; display: none; flex-direction: column; gap: 6px; align-items: flex-end; }
+.dots a { display: flex; align-items: center; gap: 12px; padding: 6px 0; text-decoration: none; font-size: .8rem; color: var(--muted); }
+.dots a::after { content: ''; width: 16px; height: 2px; background: rgb(255 255 255 / .35); transition: width .4s var(--ease), background-color .3s; }
+.dots a span { opacity: 0; translate: 8px 0; transition: opacity .3s, translate .3s; pointer-events: none; }
+.dots a:hover span, .dots a:focus-visible span { opacity: 1; translate: 0 0; }
+.dots a[aria-current]::after { width: 40px; background: var(--blue); }
+@media (min-width: 1200px) { .dots { display: flex; } }
+
+/* Footer wordmark */
+.mega { grid-column: 1 / -1; font: 800 clamp(3.4rem, 18.6vw, 20rem)/.84 var(--display); font-stretch: 75%; letter-spacing: -.02em; white-space: nowrap; color: rgb(255 255 255 / .07); margin-top: 24px; overflow: hidden; user-select: none; }
+.mega .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.mega .w > span { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) { .plan-business, .plan-business:hover { animation: none; } .shot { transition: none; } }

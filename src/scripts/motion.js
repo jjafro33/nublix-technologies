@@ -57,6 +57,14 @@ export function initMotion(ready) {
     gsap.fromTo(statement.children, { opacity: .16 }, { opacity: 1, stagger: .2, ease: 'none', scrollTrigger: { trigger: statement, start: 'top 82%', end: 'bottom 45%', scrub: true } });
     gsap.utils.toArray('[data-light-line]').forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 72%', toggleClass: { targets: el, className: 'lit' }, end: 'max' }));
 
+    // Footer wordmark rises letter by letter
+    const mega = document.querySelector('.mega');
+    if (mega) {
+      const letters = [...mega.textContent].map((ch) => { const o = document.createElement('span'); o.className = 'w'; const i = document.createElement('span'); i.textContent = ch === ' ' ? '\u00a0' : ch; o.append(i); return o; });
+      mega.textContent = ''; mega.append(...letters);
+      gsap.from(mega.querySelectorAll('.w > span'), { yPercent: 110, duration: 1.2, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: mega, start: 'top 95%' } });
+    }
+
     // Kinetic text band reacts to scroll speed
     const track = document.querySelector('.marquee .track');
     if (track) {
@@ -101,7 +109,9 @@ export function initMotion(ready) {
     gsap.set('.film-svg .win', { strokeDasharray: 2240, strokeDashoffset: 2240 });
     gsap.set('.film-svg .win-bar, .film-svg .dot', { opacity: 0 });
     const tl = gsap.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: (s) => setStep(s.progress) } });
-    tl.fromTo('.film-svg .dev', { scale: .86, transformOrigin: '50% 50%' }, { scale: 1, duration: 5, ease: 'none' }, 0)
+    tl.fromTo('.film-stage', { rotationY: -24, rotationX: 9, transformPerspective: 1400, transformOrigin: '50% 50%' }, { rotationY: 0, rotationX: 0, duration: 3.2, ease: 'power2.out' }, 0)
+      .to('.film-stage', { rotationY: 7, rotationX: -3, duration: 1.8, ease: 'none' }, 3.2)
+      .fromTo('.film-svg .dev', { scale: .86, transformOrigin: '50% 50%' }, { scale: 1, duration: 5, ease: 'none' }, 0)
       .to('.film-svg .win', { strokeDashoffset: 0, duration: .9 }, 0)
       .to('.film-svg .win-bar, .film-svg .dot', { opacity: 1, duration: .3, stagger: .05 }, .6)
       .set('.film-svg .win', { strokeDasharray: 'none' }, 1)

@@ -42,7 +42,7 @@ export function initNav() {
     if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
   });
 
-  const links = $$('.desk-nav a');
+  const links = $$('.desk-nav a, .dots a');
   const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
     const link = links.find((a) => a.hash === `#${e.target.id}`);
     if (!link) return;
@@ -76,12 +76,19 @@ export function initServices(onResize) {
 
 export function initPointerEffects() {
   if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-  const hero = $('.hero');
-  const cursor = $('.cursor');
+  document.documentElement.classList.add('fine');
+  // Button labels roll up on hover (second copy is hidden from screen readers)
+  $$('.btn > span').forEach((el) => {
+    const text = el.textContent;
+    el.className = 'r';
+    el.innerHTML = `<i>${text}</i><i aria-hidden="true">${text}</i>`;
+  });
+  const hero = $('.hero'), cursor = $('.cursor'), label = $('.cursor-label');
   let x = 0, y = 0, cx = 0, cy = 0, running = false;
   const follow = () => {
     cx += (x - cx) * .2; cy += (y - cy) * .2;
-    cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+    const t = `translate(${cx}px, ${cy}px)`;
+    cursor.style.transform = t; label.style.transform = t;
     running = Math.abs(x - cx) + Math.abs(y - cy) > .2;
     if (running) requestAnimationFrame(follow);
   };
@@ -90,9 +97,13 @@ export function initPointerEffects() {
     hero.style.setProperty('--mx', `${x}px`); hero.style.setProperty('--my', `${y}px`);
     cursor.classList.add('on');
     cursor.classList.toggle('hover', !!e.target.closest('a, button, label, input, select, textarea'));
+    const tag = e.target.closest('[data-cursor]');
+    label.classList.toggle('show', !!tag); cursor.classList.toggle('hide', !!tag);
+    if (tag) label.textContent = tag.dataset.cursor;
     if (!running) { running = true; requestAnimationFrame(follow); }
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+  document.documentElement.addEventListener('pointerleave', () => { cursor.classList.remove('on'); label.classList.remove('show'); });
+  addEventListener('scroll', () => { label.classList.remove('show'); cursor.classList.remove('hide'); }, { passive: true });
 
   $$('[data-magnetic]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
@@ -101,5 +112,20 @@ export function initPointerEffects() {
       el.style.setProperty('--by', `${(e.clientY - r.top - r.height / 2) * .3}px`);
     });
     el.addEventListener('pointerleave', () => { el.style.removeProperty('--bx'); el.style.removeProperty('--by'); });
+  });
+
+  // Cards: border light follows the pointer
+  $$('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--gx', `${e.clientX - r.left}px`); el.style.setProperty('--gy', `${e.clientY - r.top}px`);
+  }));
+  // Project previews tilt toward the pointer
+  $$('.shot').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 9}deg`);
+      el.style.setProperty('--rx', `${-((e.clientY - r.top) / r.height - .5) * 9}deg`);
+    });
+    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
   });
 }

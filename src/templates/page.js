@@ -12,6 +12,7 @@ const header = () => `
 <div class="preloader" aria-hidden="true"><div class="pre-in"><img src="/logo.png" alt="" width="72" height="72"><span class="pre-count">000</span><span class="pre-bar"><i></i></span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><i></i></div>
+<nav class="dots" aria-label="Page sections">${map(s.nav, ([l, h]) => `<a href="${h}"><span>${l}</span></a>`)}</nav>
 <header class="site-header">
   <a class="logo" href="#top">${wordmark}</a>
   <nav class="desk-nav" aria-label="Main">${map(s.nav, ([l, h]) => `<a href="${h}">${l}</a>`)}</nav>
@@ -125,7 +126,7 @@ const pricing = () => `
 <section class="pricing" id="pricing" aria-labelledby="pricing-title"><div class="wrap">
   <header class="sec-head"><h2 id="pricing-title" class="huge" data-reveal>BIG IDEAS. AFFORDABLE SOLUTIONS.</h2><p>Professional digital solutions designed to fit your budget.</p></header>
   <ul class="plans">${map(s.packages, (p) => `
-    <li class="plan plan-${p.id}">
+    <li class="plan spot plan-${p.id}">
       <h3>${p.name}</h3>
       <p class="price">${p.price ? `<small>Starting from</small><b>${p.price}</b>` : '<small>Priced to your scope</small><b>Custom quotation</b>'}</p>
       <ul>${map(p.items, (t) => `<li>${t}</li>`)}</ul>
@@ -147,9 +148,10 @@ const pricing = () => `
   </div>
 </div></section>`;
 
+const img = (p) => `<img src="${esc(p.image)}" alt="Preview of ${esc(p.name)}" loading="lazy" decoding="async" width="900" height="600">`;
 const projectCard = (p) => `
 <article class="project">
-  <div class="shot"><img src="${esc(p.image)}" alt="Preview of ${esc(p.name)}" loading="lazy" decoding="async" width="900" height="600"></div>
+  <div class="shot">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-cursor="Open">${img(p)}</a>` : img(p)}</div>
   <p class="cat">${esc(p.category)}</p>
   <h3>${esc(p.name)}</h3>
   <p>${esc(p.description)}</p>
@@ -206,7 +208,7 @@ const contact = () => `
       </ul>
     </div>
   </div>
-  <form class="enquiry" action="/api/enquiry" method="post" novalidate>
+  <form class="enquiry spot" action="/api/enquiry" method="post" novalidate>
     <label class="field">Full name<input name="name" autocomplete="name" required maxlength="100"></label>
     <label class="field">Email address<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
     <label class="field">Project type<select name="projectType" required>${options(s.projectTypes, 'Choose one')}</select></label>
@@ -232,8 +234,9 @@ const footer = () => `
   <p class="socials">${map(s.company.socials, (x) => ext(x.url, x.label))}</p>
   ${s.company.reviewUrl ? `<p>${ext(s.company.reviewUrl, 'Leave us a Google review')}</p>` : ''}
   <p class="copyright">© ${new Date().getFullYear()} Nublix Tech</p>
+  <div class="mega" aria-hidden="true">NUBLIX TECH</div>
 </footer>
-<div class="cursor" aria-hidden="true"></div>`;
+<div class="cursor" aria-hidden="true"></div><div class="cursor-label" aria-hidden="true"></div>`;
 
 export const renderPage = () =>
   header() + `<main id="main">${hero()}${marquee()}${about()}${film()}${services()}${pricing()}${work()}${why()}${processSection()}${contact()}</main>` + footer();
