@@ -1,35 +1,25 @@
 # Nublix Tech website
 
-Vite site with GSAP, ScrollTrigger and Three.js, plus a Vercel serverless function for the enquiry form.
+A static multi-page site. Open `index.html` through any web server, or deploy the folder to Vercel as it is. No build step is needed to deploy, because the generated HTML, CSS and JS are already in the folder.
 
-## Run
-    npm install
-    npm run dev      # local development
-    npm run build    # output in dist/
-    npm test         # tests for the enquiry API
+## Structure
+- `index.html`, `about.html`, `services.html`, `projects.html`, `developers.html`, `technologies.html`, `process.html`, `pricing.html`, `blog.html`, `blog-post.html`, `contact.html`, `careers.html`, `faq.html`, `testimonials.html`, `privacy.html`, `terms.html`, `404.html`
+- `assets/css/style.css`, `assets/js/script.js`, `assets/js/hero3d.js` (3D hero, loaded on the home page only), `assets/fonts/`
+- Root images: team portraits (`jaf.png`, `aki.png`, `fer.png`, `bes.png`), project screenshots (`jjposter.png`, `eduposter.png`, `composter.png`, `ng.png`, `jm.png`), `icon.png`, `ic.png`, `og-image.png`
+- `sitemap.xml`, `robots.txt`, `site.webmanifest`, `vercel.json`
 
-## Add your real content (src/data/site.js)
-- `company.email` is set; add `company.phone` when you have a number to show.
-- `projects`: real projects only (name, category, description, image, url). Screenshots go in `public/projects/`. JJ Moviez, Nuble Gamez and JJ Muzix have no link yet; add `url` when you have it.
-- Services, prices, team, process and form options are all in the same file.
+## Editing content
+All text, links, team, projects, prices and FAQ live in `tools/src/data/site.js`. Page layouts are in `tools/src/templates/html.js`, styles in `tools/src/styles/`, scripts in `tools/src/scripts/`.
 
-## Deploy on Vercel
-1. Push this folder to GitHub and import it in Vercel (framework: Vite).
-2. Add environment variables (Settings > Environment Variables):
-   - `RESEND_API_KEY`: from resend.com
-   - `ENQUIRY_TO_EMAIL`: the inbox that receives enquiries
-   - `ENQUIRY_FROM_EMAIL` (optional): needs a domain verified in Resend
-3. `public/og.png` (link preview) is already generated from your banner.
+```
+npm install
+npm run build     # regenerates every .html file, sitemap, CSS and JS
+```
 
-Until the variables are set, the form tells visitors honestly that the enquiry was not sent.
+Do not edit the generated `.html` files by hand if you plan to rebuild, because the build overwrites them.
 
-## Payments
-No payment gateway is included, on purpose. When you add one (for example Razorpay), create orders and verify payment signatures in a new `api/` function using server-side secrets, and never trust the browser's "paid" status.
+## Forms
+Both forms post to Formspree (contact: `xjybgyed`, careers: `mrpzepjy`). No environment variables are needed. If a send fails, the form says so and offers a copy button instead of pretending it worked.
 
-## Motion
-- Smooth scrolling: Lenis (`src/scripts/motion.js`). Disabled when the visitor prefers reduced motion.
-- Intro curtain: shown once per visit (`src/scripts/preloader.js`, flag set by `public/preload.js`).
-- Showreel scene ("Watch an idea become a product") is an SVG scrubbed by scroll; its markup is `filmScene()` in `src/templates/page.js`.
-
-## Hero rendering
-`src/scripts/hero3d.js` renders the logo as 3D blocks with bloom, a moving light sweep, depth-of-field dust and a shader backdrop. The block layout comes from `src/scripts/logo-mask.js` (a bitmap of the logo). If bloom cannot start on a device, it falls back to a plain render.
+## Deploy
+Push the folder to GitHub and import it in Vercel with the framework set to "Other". `SITE` in `tools/src/data/site.js` sets canonical and sitemap URLs. Change it if you use your own domain, then rebuild.

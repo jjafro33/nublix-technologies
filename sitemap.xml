@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nublixtech.com/about.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nublixtech.com/blog-post.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/blog.html</loc><lastmod>2026-11-06</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/careers.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/contact.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://nublixtech.com/developers.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nublixtech.com/faq.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/</loc><lastmod>2026-11-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://nublixtech.com/pricing.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nublixtech.com/privacy.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/process.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/projects.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nublixtech.com/services.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://nublixtech.com/technologies.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/terms.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nublixtech.com/testimonials.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nublixtech.vercel.app/</loc></url>
+  <url><loc>https://nublixtech.vercel.app/about.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/services.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/projects.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/developers.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/technologies.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/process.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/pricing.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/blog.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/blog-post.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/contact.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/careers.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/faq.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/testimonials.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/privacy.html</loc></url>
+  <url><loc>https://nublixtech.vercel.app/terms.html</loc></url>
 </urlset>

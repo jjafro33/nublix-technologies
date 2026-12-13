@@ -1,14 +1,14 @@
 {
-  "name": "NUBLIX TECH",
-  "short_name": "NUBLIX",
+  "name": "Nublix Tech",
+  "short_name": "Nublix",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0E17",
-  "theme_color": "#0A0E17",
+  "background_color": "#050507",
+  "theme_color": "#050507",
   "icons": [
     {
       "src": "icon.png",
-      "sizes": "any",
+      "sizes": "192x192",
       "type": "image/png"
     }
   ]
