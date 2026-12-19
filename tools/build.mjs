@@ -27,8 +27,13 @@ await build({ entryPoints: [src('scripts/main.js')], outfile: out('assets/js/scr
 await build({ entryPoints: [src('scripts/hero3d.js')], outfile: out('assets/js/hero3d.js'), bundle: true, minify: true, format: 'esm', target: 'es2020', legalComments: 'none' });
 
 // Sitemap, robots, manifest
-const urls = files.filter((f) => f !== '404.html').map((f) => `  <url><loc>${SITE}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n');
-writeFileSync(out('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+import * as data from './src/data/site.js';
+const teamImgs = data.team.map((m) => ({ f: m.photo, title: `${m.name}, ${m.role} at Nublix Tech` }));
+const projImgs = data.projects.map((p) => ({ f: p.image, title: `${p.name}, ${p.category} by Nublix Tech` }));
+const pageImages = { 'index.html': [...teamImgs, ...projImgs], 'about.html': teamImgs, 'developers.html': teamImgs, 'projects.html': projImgs };
+const imgTags = (file) => (pageImages[file] || []).map((i) => `\n    <image:image><image:loc>${SITE}/${i.f}</image:loc><image:title>${i.title.replace(/&/g, '&amp;')}</image:title></image:image>`).join('');
+const urls = files.filter((f) => f !== '404.html').map((f) => `  <url><loc>${SITE}/${f === 'index.html' ? '' : f}</loc>${imgTags(f)}\n  </url>`).join('\n');
+writeFileSync(out('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`);
 writeFileSync(out('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(out('site.webmanifest'), JSON.stringify({ name: 'Nublix Tech', short_name: 'Nublix', start_url: '/', display: 'standalone', background_color: '#050507', theme_color: '#050507', icons: [{ src: 'icon.png', sizes: '192x192', type: 'image/png' }] }, null, 2));
 console.log(`Built ${files.length} pages.`);

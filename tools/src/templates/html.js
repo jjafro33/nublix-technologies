@@ -51,6 +51,15 @@ const footer = () => `
 <a class="wa-float" href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Nublix Tech on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2C8.3 2 2 8.3 2 16c0 2.6.7 5.1 2 7.3L2 30l6.9-1.8c2.1 1.2 4.5 1.8 7.1 1.8 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.4c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.1 1.1 1.1-4-.3-.5A11.4 11.4 0 014.6 16C4.6 9.7 9.7 4.6 16 4.6S27.4 9.7 27.4 16 22.3 27.4 16 27.4zm6.3-8.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2s-.9 1.1-1.1 1.3-.4.3-.8.1a9.3 9.3 0 01-2.7-1.7 10.2 10.2 0 01-1.9-2.3c-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.6s0-.5 0-.7-.8-1.9-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.3 2.4 3.6 5.8 5.1.8.3 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg></a>
 <div class="cursor" aria-hidden="true"></div><div class="cursor-label" aria-hidden="true"></div>`;
 
+const crumbNames = { 'about.html': 'About', 'services.html': 'Services', 'projects.html': 'Projects', 'developers.html': 'Team', 'technologies.html': 'Technologies', 'process.html': 'Process', 'pricing.html': 'Pricing', 'blog.html': 'Insights', 'contact.html': 'Contact', 'careers.html': 'Careers', 'faq.html': 'FAQ', 'testimonials.html': 'Reviews', 'privacy.html': 'Privacy', 'terms.html': 'Terms' };
+const crumbLd = (file, url) => {
+  if (file === 'index.html' || file === '404.html') return '';
+  const items = [['Home', `${s.SITE}/`]];
+  if (file === 'blog-post.html') items.push(['Insights', `${s.SITE}/blog.html`], ['Why Core Web Vitals still decide who ranks', url]);
+  else items.push([crumbNames[file], url]);
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })}</script>`;
+};
+
 export const layout = ({ file, title, desc, body, jsonld = '', noindex = false, abs = false, og = 'og-image.png' }) => {
   const b = abs ? '/' : '';
   const url = `${s.SITE}/${file === 'index.html' ? '' : file}`;
@@ -69,11 +78,14 @@ export const layout = ({ file, title, desc, body, jsonld = '', noindex = false, 
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${s.SITE}/${og}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Nublix Tech, independent digital technology studio">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${s.SITE}/${og}">
+<meta name="author" content="Nublix Tech">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
+${crumbLd(file, url)}
 </head>
 <body>
 ${header(file)}
@@ -86,6 +98,24 @@ ${footer()}
 </html>
 `);
 };
+
+
+/* ---------- Structured data (SEO) ---------- */
+const abs = (f) => `${s.SITE}/${f}`;
+const personLd = (m) => ({
+  '@type': 'Person', '@id': `${s.SITE}/developers.html#${m.photo.replace('.png', '')}`, name: m.name, jobTitle: m.role,
+  image: { '@type': 'ImageObject', url: abs(m.photo), contentUrl: abs(m.photo), width: 480, height: 600, caption: `${m.name}, ${m.role} at Nublix Tech` },
+  worksFor: { '@id': `${s.SITE}/#org` }, knowsAbout: m.tags,
+  sameAs: m.links.filter(([, u]) => !u.startsWith('mailto:')).map(([, u]) => u),
+});
+const orgLd = () => ({
+  '@type': 'Organization', '@id': `${s.SITE}/#org`, name: c.name, url: s.SITE, logo: abs('icon.png'), image: abs('og-image.png'),
+  email: c.email, telephone: c.phone, foundingDate: '2025-12',
+  founder: { '@id': `${s.SITE}/developers.html#jaf` }, member: s.team.map((m) => ({ '@id': `${s.SITE}/developers.html#${m.photo.replace('.png', '')}` })),
+  address: { '@type': 'PostalAddress', addressLocality: 'Midalakadu, Kanniyakumari', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+  sameAs: [...c.socials.map((x) => x.url), c.reviewUrl],
+});
+const graph = (...nodes) => JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes });
 
 /* ---------- Building blocks ---------- */
 const words = (t) => t.split(' ').map((w) => `<span class="w"><span>${w}</span></span>`).join(' ');
@@ -161,7 +191,7 @@ const film = () => `
 </section>`;
 
 const teamGrid = () => `<ul class="team" data-stagger>${map(s.team, (m) => `
-    <li><div class="photo"><img src="${m.photo}" alt="Portrait of ${m.name}" width="480" height="600" loading="lazy" decoding="async"></div><strong>${m.name}</strong><span>${m.short}</span></li>`)}
+    <li><div class="photo"><img src="${m.photo}" alt="${m.name}, ${m.role.charAt(0).toLowerCase() + m.role.slice(1)} at Nublix Tech" width="480" height="600" loading="lazy" decoding="async"></div><strong>${m.name}</strong><span>${m.short}</span></li>`)}
   </ul>`;
 
 const aboutHome = () => `
@@ -306,12 +336,7 @@ export const pages = {
     desc: 'Nublix Tech is an independent digital technology studio. Websites, UI/UX design, software, AI integration, mobile apps and branding, with starting prices from ₹4,999.',
     body: hero() + marquee() + aboutHome() + film() + services({ home: true }) + pricing({ details: false, home: true }) + work({ home: true }) + why() + processSection() +
       cta({ id: 'contact', title: "LET'S BUILD SOMETHING GREAT.", text: 'Tell us what you have in mind. A rough idea is enough to start.' }),
-    jsonld: JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Organization', name: c.name, url: s.SITE, logo: `${s.SITE}/icon.png`,
-      email: c.email, telephone: c.phone, foundingDate: '2025-12', founder: { '@type': 'Person', name: 'J. Jafro' },
-      address: { '@type': 'PostalAddress', addressLocality: 'Midalakadu, Kanniyakumari', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
-      sameAs: c.socials.map((x) => x.url),
-    }),
+    jsonld: graph(orgLd(), ...s.team.map(personLd), { '@type': 'WebSite', '@id': `${s.SITE}/#website`, url: s.SITE, name: c.name, publisher: { '@id': `${s.SITE}/#org` }, inLanguage: 'en-IN' }),
   },
 
   'about.html': {
@@ -341,25 +366,28 @@ export const pages = {
   },
 
   'services.html': {
+    jsonld: graph(orgLd(), { '@type': 'ItemList', name: 'Nublix Tech services', itemListElement: s.services.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: v.title, description: v.text, provider: { '@id': `${s.SITE}/#org` }, areaServed: 'IN' } })) }),
     title: 'Services | Websites, UI/UX, software, AI and apps | Nublix Tech',
     desc: 'Website development, UI/UX design, software development, AI integration, mobile apps and digital branding from Nublix Tech.',
     body: pageHead('services.html', 'Services', 'What we build', 'Six ways we can help, on their own or together. Open any service to see what it covers.') + services({ head: false }) + cta(),
   },
 
   'projects.html': {
+    jsonld: graph({ '@type': 'ItemList', name: 'Projects by Nublix Tech', itemListElement: s.projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: p.description, genre: p.category, image: abs(p.image), creator: { '@id': `${s.SITE}/#org` }, ...(p.url ? { url: p.url } : {}) } })) }),
     title: 'Projects | Work by Nublix Tech',
     desc: 'Web apps and websites built by the Nublix Tech team: JJ Muzix, Nuble Edu, Commune, Nuble Gamez and JJ Moviez.',
     body: pageHead('projects.html', 'Projects', 'Our work', 'Products the founding team has built. Open a project to see it live.') + work({ head: false }) + cta({ title: 'Want to be next?' }),
   },
 
   'developers.html': {
+    jsonld: graph(orgLd(), ...s.team.map(personLd)),
     title: 'Team | Founder and co-founders | Nublix Tech',
     desc: 'Meet J. Jafro, S. Akilesh, D. Darin Fero and R. T. Beslin, the founding team behind Nublix Tech.',
     body: pageHead('developers.html', 'Team', 'The people behind the builds', 'Founded by J. Jafro with three co-founders: S. Akilesh, D. Darin Fero and R. T. Beslin. We cover design, front end, back end and delivery, with no outsourcing and no rotating contractors.') + `
 <section class="wrap block" aria-label="Team members">
   <ul class="members" data-stagger>${map(s.team, (m) => `
     <li class="member">
-      <div class="photo"><img src="${m.photo}" alt="Portrait of ${m.name}" width="480" height="600" loading="lazy" decoding="async"></div>
+      <div class="photo"><img src="${m.photo}" alt="${m.name}, ${m.role.charAt(0).toLowerCase() + m.role.slice(1)} at Nublix Tech" width="480" height="600" loading="lazy" decoding="async"></div>
       <div>
         <p class="cat">${m.short}</p>
         <h2>${m.name}</h2>
