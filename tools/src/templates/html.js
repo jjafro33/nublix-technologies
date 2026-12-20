@@ -381,7 +381,7 @@ export const pages = {
 
   'developers.html': {
     jsonld: graph(orgLd(), ...s.team.map(personLd)),
-    title: 'Team | Founders and CTO | Nublix Tech',
+    title: 'Team | Leadership | Nublix Tech',
     desc: 'Meet J. Jafro, S. Akilesh, D. Darin Fero, R. T. Beslin and CTO John Nikson, the team behind Nublix Tech.',
     body: pageHead('developers.html', 'Team', 'The people behind the builds', 'Founded by J. Jafro with three co-founders: S. Akilesh, D. Darin Fero and R. T. Beslin, with John Nikson as CTO. We cover design, front end, back end and delivery, with no outsourcing and no rotating contractors.') + `
 <section class="wrap block" aria-label="Team members">

@@ -38,16 +38,16 @@ export const footerLinks = [
 export const dots = [['About', '#about'], ['Services', '#services'], ['Pricing', '#pricing'], ['Work', '#work'], ['Process', '#process'], ['Contact', '#contact']];
 
 export const team = [
-  { name: 'J. Jafro', short: 'Founder', role: 'Founder and lead full-stack developer', photo: 'jaf.png',
+  { name: 'J. Jafro', short: 'Founder and CEO', role: 'Founder and CEO', photo: 'jaf.png',
     tags: ['JavaScript', 'React', 'Firebase', 'Claude', 'UI systems'],
     links: [['Email', 'mailto:jjafro@hotmail.com'], ['GitHub', 'https://github.com/jjafro33'], ['LinkedIn', 'https://www.linkedin.com/in/jafro-j-a18102368']] },
-  { name: 'S. Akilesh', short: 'Co-founder', role: 'Co-founder, web and game developer', photo: 'aki.png',
+  { name: 'S. Akilesh', short: 'Project Manager', role: 'Project Manager', photo: 'aki.png',
     tags: ['Python', 'Unity', 'Databases', 'DevOps', 'Security'],
     links: [['Email', 'mailto:s-akilesh@nublixtech.com']] },
-  { name: 'D. Darin Fero', short: 'Co-founder', role: 'Co-founder, developer and UI/UX designer', photo: 'fer.png',
+  { name: 'D. Darin Fero', short: 'Tech Lead', role: 'Tech Lead', photo: 'fer.png',
     tags: ['Figma', 'Design systems', 'Prototyping', 'Motion', 'Branding'],
     links: [['Email', 'mailto:darinfero2424@gmail.com']] },
-  { name: 'R. T. Beslin', short: 'Co-founder', role: 'Co-founder, developer and database', photo: 'bes.png',
+  { name: 'R. T. Beslin', short: 'COO', role: 'Chief Operating Officer (COO)', photo: 'bes.png',
     tags: ['MySQL', 'Project management', 'Client relations', 'Documentation', 'Agile'],
     links: [['Email', 'mailto:beslingmail@gmail.com'], ['GitHub', 'https://github.com/beslingmail'], ['LinkedIn', 'https://www.linkedin.com/in/beslin-r-t-a40088450/']] },
   { name: 'John Nikson', short: 'CTO', role: 'CTO and web developer', photo: 'jn.png',
