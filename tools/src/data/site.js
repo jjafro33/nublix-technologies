@@ -15,8 +15,12 @@ export const company = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nublix-tech-nt-286347431/' },
     { label: 'YouTube', url: 'https://www.youtube.com/@nublixtech' },
   ],
-  // Form endpoints (Formspree). Replace with your own IDs from formspree.io if you change them.
-  forms: { contact: 'https://formspree.io/f/xjybgyed', careers: 'https://formspree.io/f/mrpzepjy' },
+  // The Web3Forms access key is public and intended for client-side use.
+  forms: {
+    contact: 'https://api.web3forms.com/submit',
+    contactAccessKey: '24535d22-5bc2-4da9-95f3-5cdec7525ac5',
+    careers: 'https://formspree.io/f/mrpzepjy',
+  },
 };
 
 // Header links (desktop). The full list is used by the mobile menu and footer.

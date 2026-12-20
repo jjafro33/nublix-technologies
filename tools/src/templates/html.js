@@ -310,12 +310,13 @@ const directList = () => `
 
 const contactForm = () => `
 <form class="enquiry spot" action="${c.forms.contact}" method="post" novalidate>
+  <input type="hidden" name="access_key" value="${c.forms.contactAccessKey}">
   <input type="hidden" name="_subject" value="New project enquiry: Nublix Tech website">
   <label class="field">Full name<input name="name" autocomplete="name" required maxlength="100"></label>
   <label class="field">Email address<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
   <label class="field">Project type<select name="projectType" required>${options(s.projectTypes, 'Choose one')}</select></label>
   <label class="field">Estimated budget<select name="budget" required>${options(s.budgets, 'Choose one')}</select></label>
-  <label class="field wide">Project description<textarea name="description" rows="5" required minlength="20" maxlength="4000" placeholder="What should it do, and who is it for?"></textarea></label>
+  <label class="field wide">Project description<textarea name="message" rows="5" required minlength="20" maxlength="4000" placeholder="What should it do, and who is it for?"></textarea></label>
   <fieldset class="wide"><legend>Preferred contact method</legend>${map(s.contactMethods, (m, i) => `<label class="chip"><input type="radio" name="contactMethod" value="${m}"${i === 0 ? ' checked' : ''}><span>${m}</span></label>`)}</fieldset>
   <label class="field wide" data-phone hidden>Phone or WhatsApp number<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
   <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>

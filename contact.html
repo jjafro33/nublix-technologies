@@ -59,13 +59,14 @@
   </ul>
 </div>
   
-<form class="enquiry spot" action="https://formspree.io/f/xjybgyed" method="post" novalidate>
+<form class="enquiry spot" action="https://api.web3forms.com/submit" method="post" novalidate>
+  <input type="hidden" name="access_key" value="24535d22-5bc2-4da9-95f3-5cdec7525ac5">
   <input type="hidden" name="_subject" value="New project enquiry: Nublix Tech website">
   <label class="field">Full name<input name="name" autocomplete="name" required maxlength="100"></label>
   <label class="field">Email address<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
   <label class="field">Project type<select name="projectType" required><option value="">Choose one</option><option>Starter website</option><option>Business website</option><option>Advanced web solution</option><option>E-commerce</option><option>Management system</option><option>AI integration</option><option>Mobile app</option><option>UI/UX design</option><option>Digital branding</option><option>Something else</option></select></label>
   <label class="field">Estimated budget<select name="budget" required><option value="">Choose one</option><option>₹4,999 to ₹9,999</option><option>₹9,999 to ₹14,999</option><option>₹14,999 to ₹50,000</option><option>Above ₹50,000</option><option>Not sure yet</option></select></label>
-  <label class="field wide">Project description<textarea name="description" rows="5" required minlength="20" maxlength="4000" placeholder="What should it do, and who is it for?"></textarea></label>
+  <label class="field wide">Project description<textarea name="message" rows="5" required minlength="20" maxlength="4000" placeholder="What should it do, and who is it for?"></textarea></label>
   <fieldset class="wide"><legend>Preferred contact method</legend><label class="chip"><input type="radio" name="contactMethod" value="Email" checked><span>Email</span></label><label class="chip"><input type="radio" name="contactMethod" value="Phone call"><span>Phone call</span></label><label class="chip"><input type="radio" name="contactMethod" value="WhatsApp"><span>WhatsApp</span></label></fieldset>
   <label class="field wide" data-phone hidden>Phone or WhatsApp number<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
   <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>

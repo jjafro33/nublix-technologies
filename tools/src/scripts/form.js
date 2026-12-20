@@ -1,4 +1,4 @@
-// Forms post to Formspree (see company.forms in data/site.js). Nothing is shown as sent unless the service says so.
+// Contact forms use Web3Forms; careers applications use Formspree.
 const aliases = {
   'Website development': 'Business website', 'Software development': 'Management system',
   'Mobile app development': 'Mobile app', 'UI/UX design': 'UI/UX design',
@@ -65,10 +65,11 @@ function initForm(form) {
     status.textContent = 'Sending…';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
-      if (res.ok) { form.reset(); syncPhone(); status.textContent = 'Sent. Thank you, we will reply soon.'; }
+      const body = await res.json().catch(() => ({}));
+      const web3forms = Boolean(el('access_key'));
+      if (res.ok && (!web3forms || body.success === true)) { form.reset(); syncPhone(); status.textContent = 'Sent. Thank you, we will reply soon.'; }
       else {
-        const body = await res.json().catch(() => ({}));
-        unsent(`Not sent. ${body.errors?.[0]?.message || 'The form service is unavailable.'} You can email ${form.dataset.email || 'us'} instead.`);
+        unsent(`Not sent. ${body.errors?.[0]?.message || body.message || 'The form service is unavailable.'} You can email ${form.dataset.email || 'us'} instead.`);
       }
     } catch {
       unsent('Not sent because the connection failed. Try again, or email us instead.');
@@ -77,7 +78,7 @@ function initForm(form) {
 
   copy?.addEventListener('click', async () => {
     const v = data();
-    const text = `Project enquiry for Nublix Tech\nName: ${v.name}\nEmail: ${v.email}\nProject type: ${v.projectType}\nBudget: ${v.budget}\nPreferred contact: ${v.contactMethod}${v.phone ? `\nPhone: ${v.phone}` : ''}\n\n${v.description}`;
+    const text = `Project enquiry for Nublix Tech\nName: ${v.name}\nEmail: ${v.email}\nProject type: ${v.projectType}\nBudget: ${v.budget}\nPreferred contact: ${v.contactMethod}${v.phone ? `\nPhone: ${v.phone}` : ''}\n\n${v.message}`;
     try { await navigator.clipboard.writeText(text); status.textContent = 'Copied. Paste it into an email or WhatsApp message to us.'; }
     catch { status.textContent = 'Copying is blocked in this browser. Select your description and copy it manually.'; }
   });
