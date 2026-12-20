@@ -42,7 +42,7 @@ const footer = () => `
     </address>
   </div>
   <nav class="foot-nav" aria-label="Footer">
-    ${map(s.footerLinks, ([h, links]) => `<div><h2>${h}</h2><ul>${map(links, ([l, u]) => `<li><a href="${u}">${l}</a></li>`)}</ul></div>`)}
+    ${map(s.footerLinks, ([h, links]) => `<div><h2>${h}</h2><ul>${map(links, ([l, u]) => `<li><a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a></li>`)}</ul></div>`)}
     <div><h2>Follow</h2><ul>${map(c.socials, (x) => `<li>${ext(x.url, x.label)}</li>`)}<li>${ext(c.reviewUrl, 'Google review')}</li></ul></div>
   </nav>
   <p class="copyright">© <span class="year">2026</span> Nublix Tech. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
@@ -114,6 +114,7 @@ const orgLd = () => ({
   founder: { '@id': `${s.SITE}/developers.html#jaf` }, member: s.team.map((m) => ({ '@id': `${s.SITE}/developers.html#${m.photo.replace(/\.\w+$/, '')}` })),
   address: { '@type': 'PostalAddress', addressLocality: 'Midalakadu, Kanniyakumari', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   sameAs: [...c.socials.map((x) => x.url), c.reviewUrl],
+  owns: s.projects.filter((p) => p.url).map((p) => ({ '@type': 'WebSite', name: p.name, url: p.url })),
 });
 const graph = (...nodes) => JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes });
 
@@ -373,9 +374,9 @@ export const pages = {
   },
 
   'projects.html': {
-    jsonld: graph({ '@type': 'ItemList', name: 'Projects by Nublix Tech', itemListElement: s.projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: p.description, genre: p.category, image: abs(p.image), creator: { '@id': `${s.SITE}/#org` }, ...(p.url ? { url: p.url } : {}) } })) }),
+    jsonld: graph({ '@type': 'ItemList', name: 'Projects by Nublix Tech', itemListElement: s.projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.url ? [p.schema, 'CreativeWork'] : 'CreativeWork', name: p.name, description: p.description, genre: p.category, image: abs(p.image), creator: { '@id': `${s.SITE}/#org` }, ...(p.url ? { url: p.url, sameAs: p.url } : {}), ...(p.schema === 'WebApplication' ? { operatingSystem: 'Any (web browser)', ...(p.appCategory ? { applicationCategory: p.appCategory } : {}) } : {}) } })) }),
     title: 'Projects | Work by Nublix Tech',
-    desc: 'Web apps and websites built by the Nublix Tech team: JJ Muzix, Nuble Edu, Commune, Nuble Gamez and JJ Moviez.',
+    desc: 'Live web apps and websites built by the Nublix Tech team: JJ Muzix, Nuble Edu, Commune, Nuble Gamez and JJ Moviez. Open any project to see it online.',
     body: pageHead('projects.html', 'Projects', 'Our work', 'Products the team has built. Open a project to see it live.') + work({ head: false }) + cta({ title: 'Want to be next?' }),
   },
 

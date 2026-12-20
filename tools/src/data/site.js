@@ -30,10 +30,12 @@ export const menu = [
   ['Pricing', 'pricing.html'], ['Insights', 'blog.html'], ['Contact', 'contact.html'],
 ];
 export const footerLinks = [
+  // Live project websites (filled in from the projects list below)
   ['Studio', [['About', 'about.html'], ['Team', 'developers.html'], ['Careers', 'careers.html'], ['Insights', 'blog.html']]],
   ['Work with us', [['Services', 'services.html'], ['Pricing', 'pricing.html'], ['Process', 'process.html'], ['Technologies', 'technologies.html']]],
   ['Resources', [['Projects', 'projects.html'], ['Reviews', 'testimonials.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]],
 ];
+// Added after `projects` is defined: footer column "Live projects" with each project's website.
 // Section dots on the home page
 export const dots = [['About', '#about'], ['Services', '#services'], ['Pricing', '#pricing'], ['Work', '#work'], ['Process', '#process'], ['Contact', '#contact']];
 
@@ -99,19 +101,19 @@ export const packages = [
  *   tech: only tools you can confirm were used. Leave it empty to hide the list.
  */
 export const projects = [
-  { name: 'JJ Muzix', category: 'Music streaming web app',
+  { name: 'JJ Muzix', schema: 'WebApplication', appCategory: 'MultimediaApplication', category: 'Music streaming web app',
     description: 'A music streaming web app with a dark, focused interface. The studio’s first web build, made by J. Jafro.',
     image: 'jjposter.png', url: 'https://jjmuzix3.vercel.app/', tech: ['HTML', 'JavaScript', 'Firebase'] },
-  { name: 'Nuble Edu', category: 'Education web app',
+  { name: 'Nuble Edu', schema: 'WebApplication', appCategory: 'EducationalApplication', category: 'Education web app',
     description: 'A learning platform with grade-based quizzes and lessons, and an AI study assistant built in.',
     image: 'eduposter.png', url: 'https://nubleedu.vercel.app/', tech: ['JavaScript', 'OpenRouter API', 'LocalStorage'] },
-  { name: 'Commune', category: 'Communication web app',
+  { name: 'Commune', schema: 'WebApplication', appCategory: 'CommunicationApplication', category: 'Communication web app',
     description: 'A communication web app for chatting and calling.',
     image: 'composter.png', url: 'https://communeweb.vercel.app/', tech: [] },
-  { name: 'Nuble Gamez', category: 'Browser games website',
+  { name: 'Nuble Gamez', schema: 'WebSite', appCategory: '', category: 'Browser games website',
     description: 'An online arcade of games that play in the browser.',
     image: 'ng.png', url: 'https://nublegamez.vercel.app/', tech: [] },
-  { name: 'JJ Moviez', category: 'Streaming website',
+  { name: 'JJ Moviez', schema: 'WebSite', appCategory: '', category: 'Streaming website',
     description: 'A movie browsing and streaming website focused on Tamil cinema.',
     image: 'jm.png', tech: ['HTML5', 'CSS3', 'Vercel'] },
 ];
@@ -161,3 +163,5 @@ export const faq = [
 export const projectTypes = ['Starter website', 'Business website', 'Advanced web solution', 'E-commerce', 'Management system', 'AI integration', 'Mobile app', 'UI/UX design', 'Digital branding', 'Something else'];
 export const budgets = ['₹4,999 to ₹9,999', '₹9,999 to ₹14,999', '₹14,999 to ₹50,000', 'Above ₹50,000', 'Not sure yet'];
 export const contactMethods = ['Email', 'Phone call', 'WhatsApp'];
+
+footerLinks.push(['Live projects', projects.filter((p) => p.url).map((p) => [p.name, p.url])]);
