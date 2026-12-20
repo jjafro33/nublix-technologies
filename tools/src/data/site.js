@@ -50,6 +50,9 @@ export const team = [
   { name: 'R. T. Beslin', short: 'Co-founder', role: 'Co-founder, developer and database', photo: 'bes.png',
     tags: ['MySQL', 'Project management', 'Client relations', 'Documentation', 'Agile'],
     links: [['Email', 'mailto:beslingmail@gmail.com'], ['GitHub', 'https://github.com/beslingmail'], ['LinkedIn', 'https://www.linkedin.com/in/beslin-r-t-a40088450/']] },
+  { name: 'John Nikson', short: 'CTO', role: 'Chief Technology Officer', photo: 'jn.jpg',
+    tags: [],
+    links: [['Email', 'mailto:johnnikson18@gmail.com'], ['LinkedIn', 'https://www.linkedin.com/in/johnnikson/']] },
 ];
 
 export const services = [
@@ -151,7 +154,7 @@ export const faq = [
   ['How does payment work?', 'We agree a custom quotation first. An advance payment is made before development begins, and the remaining amount follows the agreed project milestones. This website does not take online payments.'],
   ['What is not included in the price?', 'Maintenance or hosting charges are additional where applicable. We state them in your quotation.'],
   ['How do I start a project?', 'Send an enquiry from the contact page, email us or message us on WhatsApp. A rough idea is enough to start.'],
-  ['Who will work on my project?', 'The founding team. We do not outsource and we do not rotate contractors, so you speak to the people building your project.'],
+  ['Who will work on my project?', 'The Nublix Tech team. We do not outsource and we do not rotate contractors, so you speak to the people building your project.'],
   ['Can you build a mobile app?', 'Yes. We can build an Android app, wrap your existing web app, or build a Progressive Web App that installs from the browser. We help you choose.'],
 ];
 

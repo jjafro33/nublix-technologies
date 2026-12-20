@@ -103,15 +103,15 @@ ${footer()}
 /* ---------- Structured data (SEO) ---------- */
 const abs = (f) => `${s.SITE}/${f}`;
 const personLd = (m) => ({
-  '@type': 'Person', '@id': `${s.SITE}/developers.html#${m.photo.replace('.png', '')}`, name: m.name, jobTitle: m.role,
+  '@type': 'Person', '@id': `${s.SITE}/developers.html#${m.photo.replace(/\.\w+$/, '')}`, name: m.name, jobTitle: m.role,
   image: { '@type': 'ImageObject', url: abs(m.photo), contentUrl: abs(m.photo), width: 480, height: 600, caption: `${m.name}, ${m.role} at Nublix Tech` },
-  worksFor: { '@id': `${s.SITE}/#org` }, knowsAbout: m.tags,
+  worksFor: { '@id': `${s.SITE}/#org` }, ...(m.tags.length ? { knowsAbout: m.tags } : {}),
   sameAs: m.links.filter(([, u]) => !u.startsWith('mailto:')).map(([, u]) => u),
 });
 const orgLd = () => ({
   '@type': 'Organization', '@id': `${s.SITE}/#org`, name: c.name, url: s.SITE, logo: abs('icon.png'), image: abs('og-image.png'),
   email: c.email, telephone: c.phone, foundingDate: '2025-12',
-  founder: { '@id': `${s.SITE}/developers.html#jaf` }, member: s.team.map((m) => ({ '@id': `${s.SITE}/developers.html#${m.photo.replace('.png', '')}` })),
+  founder: { '@id': `${s.SITE}/developers.html#jaf` }, member: s.team.map((m) => ({ '@id': `${s.SITE}/developers.html#${m.photo.replace(/\.\w+$/, '')}` })),
   address: { '@type': 'PostalAddress', addressLocality: 'Midalakadu, Kanniyakumari', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   sameAs: [...c.socials.map((x) => x.url), c.reviewUrl],
 });
@@ -201,7 +201,7 @@ const aboutHome = () => `
     <p class="lead">Nublix Tech is a technology and software development company founded by J. Jafro.</p>
     <p>One team covers design, frontend development, backend development and project delivery, so your idea stays with the same people from the first conversation to handover.</p>
   </div>
-  <div class="row-head"><h3 class="sub">The founding team</h3>${btn('Meet the team', 'developers.html', 'ghost small')}</div>
+  <div class="row-head"><h3 class="sub">The team</h3>${btn('Meet the team', 'developers.html', 'ghost small')}</div>
   ${teamGrid()}
 </section>`;
 
@@ -360,7 +360,7 @@ export const pages = {
   </div>
 </section>
 <section class="wrap block" aria-labelledby="team-title">
-  <div class="row-head"><h2 id="team-title" data-reveal>The founding team</h2>${btn('Roles and skills', 'developers.html', 'ghost small')}</div>
+  <div class="row-head"><h2 id="team-title" data-reveal>The team</h2>${btn('Roles and skills', 'developers.html', 'ghost small')}</div>
   ${teamGrid()}
 </section>` + why() + cta(),
   },
@@ -376,14 +376,14 @@ export const pages = {
     jsonld: graph({ '@type': 'ItemList', name: 'Projects by Nublix Tech', itemListElement: s.projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: p.description, genre: p.category, image: abs(p.image), creator: { '@id': `${s.SITE}/#org` }, ...(p.url ? { url: p.url } : {}) } })) }),
     title: 'Projects | Work by Nublix Tech',
     desc: 'Web apps and websites built by the Nublix Tech team: JJ Muzix, Nuble Edu, Commune, Nuble Gamez and JJ Moviez.',
-    body: pageHead('projects.html', 'Projects', 'Our work', 'Products the founding team has built. Open a project to see it live.') + work({ head: false }) + cta({ title: 'Want to be next?' }),
+    body: pageHead('projects.html', 'Projects', 'Our work', 'Products the team has built. Open a project to see it live.') + work({ head: false }) + cta({ title: 'Want to be next?' }),
   },
 
   'developers.html': {
     jsonld: graph(orgLd(), ...s.team.map(personLd)),
-    title: 'Team | Founder and co-founders | Nublix Tech',
-    desc: 'Meet J. Jafro, S. Akilesh, D. Darin Fero and R. T. Beslin, the founding team behind Nublix Tech.',
-    body: pageHead('developers.html', 'Team', 'The people behind the builds', 'Founded by J. Jafro with three co-founders: S. Akilesh, D. Darin Fero and R. T. Beslin. We cover design, front end, back end and delivery, with no outsourcing and no rotating contractors.') + `
+    title: 'Team | Founders and CTO | Nublix Tech',
+    desc: 'Meet J. Jafro, S. Akilesh, D. Darin Fero, R. T. Beslin and CTO John Nikson, the team behind Nublix Tech.',
+    body: pageHead('developers.html', 'Team', 'The people behind the builds', 'Founded by J. Jafro with three co-founders: S. Akilesh, D. Darin Fero and R. T. Beslin, with John Nikson as CTO. We cover design, front end, back end and delivery, with no outsourcing and no rotating contractors.') + `
 <section class="wrap block" aria-label="Team members">
   <ul class="members" data-stagger>${map(s.team, (m) => `
     <li class="member">
@@ -392,7 +392,7 @@ export const pages = {
         <p class="cat">${m.short}</p>
         <h2>${m.name}</h2>
         <p class="role">${m.role}</p>
-        ${tags(m.tags)}
+        ${m.tags.length ? tags(m.tags) : ''}
         <p class="links">${map(m.links, ([l, u]) => (u.startsWith('mailto:') ? `<a href="${u}">${l}<span class="sr"> ${m.name}</span></a>` : ext(u, `${l}<span class="sr"> ${m.name}</span>`)))}</p>
       </div>
     </li>`)}
