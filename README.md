@@ -19,7 +19,7 @@ npm run generate  # regenerates every .html file, sitemap, CSS and JS
 Do not edit the generated `.html` files by hand if you plan to rebuild, because the build overwrites them.
 
 ## Forms
-Both forms post to Formspree (contact: `xjybgyed`, careers: `mrpzepjy`). No environment variables are needed. If a send fails, the form says so and offers a copy button instead of pretending it worked.
+Project enquiries post to Web3Forms; the public access key is configured in `tools/src/data/site.js`. Careers applications post to Formspree (`mrpzepjy`). The Content Security Policy in `vercel.json` allows both form services. If a send fails, the contact form reports the error and offers a copy button.
 
 ## Deploy
 Push the folder to GitHub and import it in Vercel with the framework preset "Other". Leave the build command and output directory empty; `vercel.json` already sets them. `.vercelignore` keeps the source tools out of the live site. `SITE` in `tools/src/data/site.js` sets canonical and sitemap URLs. Change it if you use your own domain, then rebuild.
