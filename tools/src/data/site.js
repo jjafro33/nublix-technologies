@@ -50,8 +50,8 @@ export const team = [
   { name: 'R. T. Beslin', short: 'Co-founder', role: 'Co-founder, developer and database', photo: 'bes.png',
     tags: ['MySQL', 'Project management', 'Client relations', 'Documentation', 'Agile'],
     links: [['Email', 'mailto:beslingmail@gmail.com'], ['GitHub', 'https://github.com/beslingmail'], ['LinkedIn', 'https://www.linkedin.com/in/beslin-r-t-a40088450/']] },
-  { name: 'John Nikson', short: 'CTO', role: 'Chief Technology Officer', photo: 'jn.jpg',
-    tags: [],
+  { name: 'John Nikson', short: 'CTO', role: 'CTO and web developer', photo: 'jn.png',
+    tags: ['Claude', 'AI'],
     links: [['Email', 'mailto:johnnikson18@gmail.com'], ['LinkedIn', 'https://www.linkedin.com/in/johnnikson/']] },
 ];
 
